@@ -1,6 +1,6 @@
 'use strict';
 
-// 旅酒データ（47都道府県）
+// 旅酒データ（47都道府県 + 沖縄離島分割）
 // items: [] の都道府県は旅酒なし・販売停止中（グレーアウト表示）
 const SAKE_PREFS = [
   { pref: '北海道',  lat: 43.0646, lon: 141.3468, items: [{ no: 50, name: '北海道' }] },
@@ -49,9 +49,9 @@ const SAKE_PREFS = [
   { pref: '大分',    lat: 33.2382, lon: 131.6126,  items: [{ no:  2, name: '湯布院' }, { no:  8, name: '別府' }] },
   { pref: '宮崎',    lat: 31.9111, lon: 131.4239,  items: [{ no: 25, name: '宮崎' }] },
   { pref: '鹿児島',  lat: 31.5602, lon: 130.5581,  items: [{ no: 41, name: '鹿児島' }] },
-  { pref: '沖縄',    lat: 26.2124, lon: 127.6809,  items: [
-    { no: 30, name: '沖縄本島' },
-    { no: 16, name: '宮古島' },
-    { no:  5, name: '石垣島' },
-  ]},
+
+  // 沖縄は本島・宮古島・石垣島を個別ピンで表示
+  { pref: '沖縄本島', lat: 26.2124, lon: 127.6809, items: [{ no: 30, name: '沖縄本島' }] },
+  { pref: '宮古島',   lat: 24.8056, lon: 125.2814, items: [{ no: 16, name: '宮古島' }] },
+  { pref: '石垣島',   lat: 24.3448, lon: 124.1572, items: [{ no:  5, name: '石垣島' }] },
 ];

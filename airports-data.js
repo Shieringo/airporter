@@ -104,6 +104,7 @@ const AIRPORTS = [
   { code:'OKA', name:'那覇空港',        region:'沖縄',       lat:26.1958, lon:127.6461, goshouin:true  },
   { code:'KTD', name:'北大東空港',      region:'沖縄',       lat:25.9447, lon:131.3269, goshouin:true  },
   { code:'MMD', name:'南大東空港',      region:'沖縄',       lat:25.8463, lon:131.2633, goshouin:true  },
+  { code:'SHI', name:'下地島空港',      region:'沖縄',       lat:24.8267, lon:125.1447, goshouin:false },
   { code:'MMY', name:'宮古空港',        region:'沖縄',       lat:24.7828, lon:125.2944, goshouin:true  },
   { code:'TRA', name:'多良間空港',      region:'沖縄',       lat:24.6539, lon:124.6742, goshouin:true  },
   { code:'OGN', name:'与那国空港',      region:'沖縄',       lat:24.4669, lon:122.9778, goshouin:true  },
