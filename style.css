@@ -50,7 +50,8 @@ html, body {
   box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
-#header.goshouin { background: #DC2626; }
+#header.goshouin  { background: #DC2626; }
+#header.sake-page { background: #047857; }
 
 #header-logo {
   height: 48px;
@@ -295,6 +296,10 @@ html, body {
   background: white !important;
   border: 2.5px dashed #DC2626 !important;
 }
+.sake-pin {
+  width: 18px !important;
+  height: 18px !important;
+}
 
 /* Leaflet override for divIcon */
 .leaflet-div-icon { background: none; border: none; }
@@ -436,6 +441,24 @@ html, body {
 }
 .date-field:focus { outline: 2px solid var(--blue); border-color: transparent; }
 .date-field.hidden { display: none; }
+
+.airline-sel {
+  display: block;
+  width: calc(100% - 34px);
+  margin-left: 34px;
+  margin-top: -4px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--gray-bg);
+  font-family: inherit;
+  cursor: pointer;
+}
+.airline-sel:focus { outline: 2px solid var(--blue); border-color: transparent; }
+.airline-sel.hidden { display: none; }
 
 #modal-footer {
   display: flex;
