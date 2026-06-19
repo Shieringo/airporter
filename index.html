@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>airporter</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo_airporter.png">
+
+  <!-- PWA -->
+  <link rel="apple-touch-icon" href="logo_airporter.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1B3A6B" id="theme-meta">
+
+  <!-- OGP -->
+  <meta property="og:title" content="airporter">
+  <meta property="og:description" content="御翔印コレクション &amp; 空港制覇チャレンジ">
+  <meta property="og:image" content="logo_airporter.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== ヘッダー ===== -->
+  <header id="header">
+    <img src="logo_airporter.png" id="header-logo" alt="airporter">
+    <div id="header-progress">
+      <div class="prog-wrap">
+        <div class="prog-bar" id="prog-bar"></div>
+      </div>
+      <span id="prog-text">御翔印 0/57</span>
+    </div>
+    <div id="page-dots">
+      <button class="dot active" data-page="0" title="御翔印"></button>
+      <button class="dot"        data-page="1" title="空港制覇"></button>
+    </div>
+  </header>
+
+  <!-- ===== ページコンテナ ===== -->
+  <div id="pages-container">
+
+    <!-- Page 0: 御翔印 -->
+    <div class="page active" id="page-0">
+      <div id="map-goshouin" class="map"></div>
+    </div>
+
+    <!-- Page 1: 空港制覇 -->
+    <div class="page" id="page-1">
+      <div id="map-airport" class="map"></div>
+    </div>
+
+  </div><!-- /pages-container -->
+
+</div><!-- /app -->
+
+<!-- ===== モーダル ===== -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <div id="modal-overlay"></div>
+  <div id="modal-sheet">
+
+    <div id="modal-header">
+      <div id="modal-header-info">
+        <div id="modal-code"></div>
+        <h2 id="modal-name"></h2>
+        <div id="modal-region"></div>
+      </div>
+      <button id="modal-close" aria-label="閉じる">✕</button>
+    </div>
+
+    <div id="modal-body"></div>
+
+    <div id="modal-footer">
+      <button id="btn-cancel">キャンセル</button>
+      <button id="btn-save">保存</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="airports-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
