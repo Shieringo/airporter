@@ -101,15 +101,13 @@ function initMaps() {
    ICON FACTORIES
    ================================================================ */
 function iconG(airport) {
-  const s         = state.goshouin[airport.code] || {};
-  const done      = !!s.collected;
-  const isSpecial = airport.code === 'JAL_HANGAR';
-  const size      = isSpecial ? 18 : 16;
+  const s    = state.goshouin[airport.code] || {};
+  const done = !!s.collected;
   return L.divIcon({
-    html: `<div class="pin-dot ${done ? 'pin-red' : 'pin-gray'}${isSpecial ? ' pin-special' : ''}"></div>`,
+    html: `<div class="pin-dot ${done ? 'pin-red' : 'pin-gray'}"></div>`,
     className: '',
-    iconSize:   [size, size],
-    iconAnchor: [size / 2, size / 2],
+    iconSize:   [16, 16],
+    iconAnchor: [8, 8],
   });
 }
 
