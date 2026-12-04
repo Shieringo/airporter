@@ -263,6 +263,95 @@ function goPage(n) {
 }
 
 /* ================================================================
+   BACKUP (export / import)
+   ================================================================ */
+function refreshAllIcons() {
+  [...AIRPORTS.filter(a => a.goshouin), ...SPECIAL_GOSHOUIN].forEach(airport => {
+    if (mkG[airport.code]) mkG[airport.code].setIcon(iconG(airport));
+  });
+  AIRPORTS.forEach(airport => {
+    if (mkA[airport.code]) mkA[airport.code].setIcon(iconA(airport));
+  });
+  SAKE_PREFS.forEach(p => {
+    if (mkS[p.pref]) mkS[p.pref].setIcon(iconSake(p));
+  });
+}
+
+function exportBackup() {
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url  = URL.createObjectURL(blob);
+  const today = new Date().toISOString().slice(0, 10);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `airporter-backup-${today}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function importBackup(file) {
+  if (!file) return;
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    let data;
+    try {
+      data = JSON.parse(reader.result);
+    } catch (_) {
+      alert('ファイルの読み込みに失敗しました。正しいバックアップファイルか確認してください。');
+      return;
+    }
+    if (!data || typeof data !== 'object') {
+      alert('バックアップファイルの形式が正しくありません。');
+      return;
+    }
+    const ok = confirm('バックアップを読み込みます。現在の記録は上書きされますが、よろしいですか？');
+    if (!ok) return;
+
+    state = {
+      goshouin: data.goshouin || {},
+      airports: data.airports || {},
+      sake:     data.sake     || {},
+    };
+    saveState();
+    refreshAllIcons();
+    updateHeader();
+    alert('バックアップを読み込みました。');
+  };
+
+  reader.readAsText(file);
+}
+
+function initBackup() {
+  const btn       = document.getElementById('backup-btn');
+  const panel     = document.getElementById('backup-panel');
+  const fileInput = document.getElementById('backup-file');
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    panel.classList.toggle('open');
+  });
+  document.addEventListener('click', () => panel.classList.remove('open'));
+  panel.addEventListener('click', e => e.stopPropagation());
+
+  document.getElementById('backup-export').addEventListener('click', () => {
+    exportBackup();
+    panel.classList.remove('open');
+  });
+  document.getElementById('backup-import').addEventListener('click', () => {
+    fileInput.click();
+  });
+  fileInput.addEventListener('change', e => {
+    importBackup(e.target.files[0]);
+    e.target.value = '';
+    panel.classList.remove('open');
+  });
+}
+
+/* ================================================================
    HEADER / PROGRESS
    ================================================================ */
 function updateHeader() {
@@ -463,6 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadState();
   initMaps();
   initSwipe();
+  initBackup();
   updateHeader();
 
   document.getElementById('modal-overlay').addEventListener('click', closeModal);
