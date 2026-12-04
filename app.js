@@ -48,11 +48,11 @@ const MAP_CENTER   = [36.5, 135.5];
 const MAP_ZOOM     = 5;
 const JAPAN_BOUNDS = L.latLngBounds([23.0, 120.0], [47.0, 148.0]);
 
-const TILE_URL = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_OPT = {
-  subdomains: 'abcd',
-  maxZoom: 18,
-  attribution: '© <a href="https://carto.com/">CARTO</a>',
+  subdomains: 'abc',
+  maxZoom: 19,
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 };
 
 const MAP_OPT = {
