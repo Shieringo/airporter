@@ -197,16 +197,27 @@ function iconSake(p) {
    ================================================================ */
 let currentPage = 0;
 let swipeStartX = 0;
+let swipeIsMulti = false;
 const TOTAL_PAGES = 3;
 
 function initSwipe() {
   const container = document.getElementById('pages-container');
 
   container.addEventListener('touchstart', e => {
+    // 2本指以上（ピンチズームなど）はスワイプ判定から除外する
+    if (e.touches.length > 1) {
+      swipeIsMulti = true;
+      return;
+    }
+    swipeIsMulti = false;
     swipeStartX = e.touches[0].clientX;
   }, { passive: true });
 
   container.addEventListener('touchend', e => {
+    if (swipeIsMulti) {
+      if (e.touches.length === 0) swipeIsMulti = false;
+      return;
+    }
     const dx = swipeStartX - e.changedTouches[0].clientX;
     if (dx >  60 && currentPage < TOTAL_PAGES - 1) goPage(currentPage + 1);
     if (dx < -60 && currentPage > 0)               goPage(currentPage - 1);
